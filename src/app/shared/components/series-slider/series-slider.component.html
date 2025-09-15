@@ -1,0 +1,7 @@
+<h4 class="titulo-series">Series de Héroes</h4>
+<div #sliderContainer class="slider-container">
+  <div *ngFor="let s of series" class="slider-card" (click)="goToSeries(s)">
+    <img [src]="getImage(s)" alt="{{ s.title }}" />
+    <p>{{ s.title }}</p>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<mat-form-field class="w-100" appearance="outline">
+  <mat-label>Buscar héroe</mat-label>
+  <input
+    type="text"
+    matInput
+    [formControl]="searchControl"
+    [matAutocomplete]="auto"
+  />
+</mat-form-field>
+
+<mat-autocomplete #auto="matAutocomplete" (optionSelected)="goToHero($event.option.value)">
+  <mat-option *ngFor="let hero of options" [value]="hero">
+    <img [src]="getImage(hero)" width="30" height="30" style="margin-right: 10px; border-radius: 50%;" />
+    {{ hero.name }}
+  </mat-option>
+</mat-autocomplete>

@@ -1,0 +1,23 @@
+<div *ngIf="loading">Cargando serie...</div>
+
+<div *ngIf="!loading && series">
+  <div class="d-flex align-items-center mb-4">
+    <img [src]="getSeriesImage()" class="me-3 rounded" alt="{{ series.title }}" />
+    <div>
+      <h2 class="mb-0">{{ series.title }}</h2>
+      <p class="text-muted">{{ series.description || 'Sin descripción disponible.' }}</p>
+    </div>
+  </div>
+
+  <h4>Personajes destacados</h4>
+  <div class="row">
+    <div class="col-md-4" *ngFor="let c of characters">
+      <div class="card mb-3 hover-card" style="cursor: pointer;" (click)="goToHero(c)">
+        <img [src]="getCharacterImage(c)" class="card-img-top" [alt]="c.name">
+        <div class="card-body">
+          <h5 class="card-title">{{ c.name }}</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<mat-toolbar class="custom-header">
+  <a routerLink="/" class="app-title">
+    FANDIT HEROES
+  </a>
+
+  <div class="search-wrapper">
+    <app-search-bar></app-search-bar>
+  </div>
+</mat-toolbar>
+
+<!-- Slider de series -->
+<app-series-slider *ngIf="showSlider"></app-series-slider>
+
+<!-- Contenido dinamico -->
+<div class="container mt-4">
+  <router-outlet></router-outlet>
+</div>
